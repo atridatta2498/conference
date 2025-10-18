@@ -1,0 +1,107 @@
+/* Visitor Counter Styles */
+.visitor-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.visitor-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.visitor-badge:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.visitor-badge i {
+  font-size: 1.25rem;
+  color: var(--teal-accent, #0891b2);
+  filter: drop-shadow(0 2px 4px rgba(8, 145, 178, 0.3));
+  animation: pulse 2s infinite;
+}
+
+.visitor-count {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  min-width: 5ch;
+  text-align: center;
+}
+
+.visitor-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .visitor-badge {
+    padding: 0.6rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .visitor-badge i {
+    font-size: 1.1rem;
+  }
+
+  .visitor-count {
+    font-size: 1rem;
+  }
+
+  .visitor-label {
+    font-size: 0.8rem;
+  }
+}
+
+/* Dark Mode Enhancement */
+@media (prefers-color-scheme: dark) {
+  .visitor-badge {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* 3D Effect on Hover */
+.visitor-badge {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.visitor-badge:hover {
+  transform: translateY(-3px) rotateX(5deg);
+}

@@ -1,0 +1,364 @@
+import React, { useEffect, useState, useCallback } from 'react';
+import Header from './components/Heade                <div className="mt-5">
+                  <h3 style={{fontSize: '2rem'}}>
+                    <span style={{color: '#ffc451'}}>4<sup>th</sup></span> & 
+                    <span style={{color: '#ffc451'}}>5<sup>th</sup></span> April, 2025
+                  </h3>
+                  <h4 style={{color: 'cornsilk', margin: '1rem 0'}}>
+                    <strong>📍 Venue:</strong> Aditya University, Surampalem, AP, India
+                  </h4>
+                  <h3>
+                    <span style={{fontSize: '19px', color: 'cornsilk'}}>
+                      <b><em>Organized by </em></b>
+                    </span>
+                  </h3>
+                  <h3>Department of Computer Science and Engineering</h3>
+                  <h3><b>Aditya University, Surampalem</b></h3>
+                </div>
+                <div className="hero-buttons">
+                  <button className="btn-download" onClick={() => alert('Brochure download coming soon!')}>📄 Download Brochure</button>
+                  <button className="btn-register-hero" onClick={() => alert('Registration portal opening soon!')}>🎯 Register Now</button>
+                </div>t Footer from './components/Footer/Footer';
+import Committees from './components/Committees/Committees';
+import './App.css';
+
+const App = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleNavigation = useCallback((page) => {
+    setIsLoading(true);
+    setCurrentPage(page);
+    // Scroll to top when navigating
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => setIsLoading(false), 300);
+  }, []);
+
+  useEffect(() => {
+    // Initialize slideshow with error handling
+    const initializeSlideshow = () => {
+      const slides = document.querySelectorAll('.slide');
+      if (slides.length === 0) return;
+      
+      let currentSlide = 0;
+      
+      const showSlide = (index) => {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+      };
+      
+      const nextSlide = () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      };
+      
+      // Auto-advance slides - 6 seconds for smooth zoom effect
+      const slideInterval = setInterval(nextSlide, 6000);
+      
+      // Cleanup function
+      return () => clearInterval(slideInterval);
+    };
+
+    // Delay initialization to ensure DOM is ready
+    const timer = setTimeout(initializeSlideshow, 100);
+    return () => clearTimeout(timer);
+  }, [currentPage]);
+
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'committees':
+        return <Committees />;
+      case 'home':
+      default:
+        return (
+          <>
+        {/* Hero Section - ICACTEA Style */}
+        <section 
+          id="hero" 
+          className="hero d-flex align-items-center justify-content-center zs-enabled overlay-dots"
+          data-zs-src={JSON.stringify([
+            "https://images.unsplash.com/photo-1488229297570-58520851e868?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2338&q=80",
+            "https://images.unsplash.com/photo-1544725121-be3bf52e2dc8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2334&q=80",
+            "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2344&q=80",
+            "https://cdn.pixabay.com/photo/2018/01/17/04/14/industry-3087393_1280.jpg",
+            "https://images.unsplash.com/photo-1502945015378-0e284ca1a5be?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80",
+            "https://cdn.pixabay.com/photo/2018/05/27/15/28/technology-3433708_1280.jpg",
+            "https://cdn.pixabay.com/photo/2014/02/13/07/28/security-265130_1280.jpg"
+          ])}
+          data-zs-autoplay="true" 
+          data-zs-bullets="false"
+        >
+          <div className="hero-slideshow">
+            <div className="slide active" style={{backgroundImage: "url('https://images.unsplash.com/photo-1488229297570-58520851e868?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2338&q=80')"}}></div>
+            <div className="slide" style={{backgroundImage: "url('https://images.unsplash.com/photo-1544725121-be3bf52e2dc8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2334&q=80')"}}></div>
+            <div className="slide" style={{backgroundImage: "url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2344&q=80')"}}></div>
+            <div className="slide" style={{backgroundImage: "url('https://cdn.pixabay.com/photo/2018/01/17/04/14/industry-3087393_1280.jpg')"}}></div>
+            <div className="slide" style={{backgroundImage: "url('https://images.unsplash.com/photo-1502945015378-0e284ca1a5be?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80')"}}></div>
+            <div className="slide" style={{backgroundImage: "url('https://cdn.pixabay.com/photo/2018/05/27/15/28/technology-3433708_1280.jpg')"}}></div>
+            <div className="slide" style={{backgroundImage: "url('https://cdn.pixabay.com/photo/2014/02/13/07/28/security-265130_1280.jpg')"}}></div>
+          </div>
+          <div id="particles-js"></div>
+          <div className="hero-overlay"></div>
+          
+          <div className="container" data-aos="fade-up" style={{width: '100%'}}>
+            <div className="row justify-content-center" data-aos-delay="150">
+              <div className="p-3 mb-5 bg-transparent rounded">
+                <h1>
+                  <br/>
+                  <span className="span_international">
+                    <b>2<sup>nd</sup></b> INTERNATIONAL CONFERENCE
+                  </span>
+                  <br/>
+                  <span style={{color: 'cornsilk', fontSize: '2rem'}}>
+                    on Algorithms and Computational Theory for Engineering Applications
+                  </span>
+                </h1>
+                <h3 className="span_international" style={{textAlign: 'center', color: '#ffc451'}}>
+                  ( ICACTEA 2025 )
+                </h3>
+                <h3 className="span_international" style={{textAlign: 'center', color: '#ff006a'}}>
+                  <b>Hybrid-Mode</b>
+                </h3>
+                <div className="mt-5">
+                  <h3 style={{fontSize: '2rem'}}>
+                    <span style={{color: '#ffc451'}}>4<sup>th</sup></span> & 
+                    <span style={{color: '#ffc451'}}>5<sup>th</sup></span> April, 2025
+                  </h3>
+                  <h3>
+                    <span style={{fontSize: '19px', color: 'cornsilk'}}>
+                      <b><em>Organized by </em></b>
+                    </span>
+                  </h3>
+                  <h3>Department of Computer Science and Engineering </h3>
+                  <h3><b>Aditya University, Surampalem</b></h3>
+                </div>
+                <div className="hero-buttons">
+                  <button className="btn-download">� Brochure</button>
+                  <button className="btn-register-hero">Register Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        {/* About ICACTEA Conference Section */}
+        <section id="about" className="about-conference">
+          <div className="about-container">
+            <h2 className="section-title">ABOUT THE ICACTEA CONFERENCE</h2>
+            <div className="about-content">
+              <p className="about-description">
+                The 2nd International Conference on Algorithms and Computational Theory
+                for Engineering Applications (ICACTEA) 2025 is organized by the Department of CSE,
+                Aditya University, Surampalem, and will be held on April 4th and 5th, 2025, in
+                hybrid mode. This Conference will gather researchers, academicians,
+                professionals, and practitioners from around the world to discuss and present their latest
+                research findings, innovations, and advancements in the field of Computer Science
+                and Engineering.
+              </p>
+              <p className="about-description">
+                This conference provides a platform for attendees to exchange
+                knowledge, collaborate on projects, and stay updated on the latest trends and
+                developments in the rapidly evolving field of computer science and engineering.
+                This conference looks for significant contributions to all major fields of computer
+                science like Machine Learning, Artificial Intelligence, Data Science, and
+                Optimization Techniques.
+              </p>
+              <div className="publisher-info">
+                <h3>Publishing Information</h3>
+                <p>Accepted Papers will be available in the book series at Federated learning for IoV: 
+                IoV Image Processing, Vision and intelligent Systems: Algorithms and Computational Theory 
+                for Engineering Applications, indexed by Scopus and Web of Science.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* About the University Section */}
+        <section id="university" className="university-section">
+          <div className="container">
+            <h2 className="section-title">ABOUT THE COLLEGE</h2>
+            <div className="university-content">
+              <p>
+                Aditya University is a State Private University formed under the Andhra Pradesh
+                Private Universities Act, 2024. It has evolved from the well-established Aditya
+                Engineering College (AEC) in Surampalem, Kakinada District, and Andhra Pradesh
+                in 2001. Aditya University with 40+ years of excellence in education, is
+                committed to provide quality higher education with global standards.
+              </p>
+              <p>
+                With 19 programmes and Ph.D. in all the disciplines, this institution is a rising stalwart in
+                higher education with promising Quality, Security and Placement. AEC has achieved
+                significant milestones, including autonomous status, an impressive A++ Grade by
+                National Assessment and Accreditation Council, and UG Engineering Programs are
+                accredited by the National Board of Accreditation under Tier-I.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Important Dates Section */}
+        <section id="dates" className="important-dates">
+          <div className="dates-container">
+            <h2 className="section-title">Important Dates</h2>
+            <div className="dates-table-container">
+              <table className="dates-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>📝 Call for Papers Opens</td>
+                    <td>October 15, 2024</td>
+                    <td><span className="status-completed">✅ Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>📋 Abstract Submission Deadline</td>
+                    <td>January 15, 2025</td>
+                    <td><span className="status-upcoming">⏳ Upcoming</span></td>
+                  </tr>
+                  <tr className="extended-row">
+                    <td>📄 Full Paper Submission</td>
+                    <td><del>January 31, 2025</del><br/><strong>February 8, 2025</strong></td>
+                    <td><span className="status-extended">🔄 Extended</span></td>
+                  </tr>
+                  <tr>
+                    <td>📧 Acceptance Notification</td>
+                    <td>February 28, 2025</td>
+                    <td><span className="status-upcoming">⏳ Upcoming</span></td>
+                  </tr>
+                  <tr>
+                    <td>💰 Early Bird Registration</td>
+                    <td>March 15, 2025</td>
+                    <td><span className="status-upcoming">⏳ Upcoming</span></td>
+                  </tr>
+                  <tr>
+                    <td>✅ Final Registration</td>
+                    <td>March 25, 2025</td>
+                    <td><span className="status-upcoming">⏳ Upcoming</span></td>
+                  </tr>
+                  <tr className="conference-row">
+                    <td>🎉 Conference Dates</td>
+                    <td><strong>April 4-5, 2025</strong></td>
+                    <td><span className="status-conference">🎯 Main Event</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Conference Tracks */}
+        <section className="conference-tracks">
+          <div className="tracks-container">
+            <h2 className="section-title">Conference Tracks</h2>
+            <div className="tracks-grid">
+              <div className="track-card">
+                <div className="track-icon">�️</div>
+                <h3 className="track-title">Data Engineering</h3>
+                <ul className="track-topics">
+                  <li>Big Data Analytics</li>
+                  <li>Data Mining & Warehousing</li>
+                  <li>Machine Learning</li>
+                  <li>Data Visualization</li>
+                </ul>
+              </div>
+              
+              <div className="track-card">
+                <div className="track-icon">📡</div>
+                <h3 className="track-title">Communication Technology</h3>
+                <ul className="track-topics">
+                  <li>5G & 6G Networks</li>
+                  <li>IoT & Sensor Networks</li>
+                  <li>Wireless Communication</li>
+                  <li>Network Security</li>
+                </ul>
+              </div>
+              
+              <div className="track-card">
+                <div className="track-icon">🤖</div>
+                <h3 className="track-title">Artificial Intelligence</h3>
+                <ul className="track-topics">
+                  <li>Deep Learning</li>
+                  <li>Natural Language Processing</li>
+                  <li>Computer Vision</li>
+                  <li>AI Ethics</li>
+                </ul>
+              </div>
+              
+              <div className="track-card">
+                <div className="track-icon">☁️</div>
+                <h3 className="track-title">Cloud Computing</h3>
+                <ul className="track-topics">
+                  <li>Edge Computing</li>
+                  <li>Distributed Systems</li>
+                  <li>Cloud Security</li>
+                  <li>Serverless Architecture</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        {/* Committees Section */}
+        <Committees />
+
+        {/* Registration CTA Section */}
+        <section className="registration-cta">
+          <div className="cta-container">
+            <div className="cta-content">
+              <h2 className="cta-title">Join the Future of Technology</h2>
+              <p className="cta-description">
+                Be part of ICACTEA-2025 and connect with leading researchers, academicians, 
+                and industry experts. Register now to secure your spot at this prestigious conference.
+              </p>
+              <div className="cta-features">
+                <div className="cta-feature">
+                  <span className="feature-icon">🎯</span>
+                  <span>Expert Sessions</span>
+                </div>
+                <div className="cta-feature">
+                  <span className="feature-icon">🤝</span>
+                  <span>Networking</span>
+                </div>
+                <div className="cta-feature">
+                  <span className="feature-icon">🏆</span>
+                  <span>Awards & Recognition</span>
+                </div>
+              </div>
+              <div className="cta-buttons">
+                <button className="btn-register-main">Register Now</button>
+                <button className="btn-brochure">Download Brochure</button>
+              </div>
+            </div>
+          </div>
+        </section>
+          </>
+        );
+    }
+  };
+
+  return (
+    <div className="app">
+      <Header onNavigate={handleNavigation} currentPage={currentPage} />
+      
+      {isLoading && (
+        <div className="loading-overlay">
+          <div className="loading-spinner">Loading...</div>
+        </div>
+      )}
+      
+      <main className="main-content">
+        {renderPage()}
+      </main>
+      
+      <Footer />
+    </div>
+  );
+};
+
+export default App;

@@ -1,0 +1,588 @@
+/* Call for Papers Section */
+.call-for-papers-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  padding-top: 80px;
+  position: relative;
+}
+
+.call-for-papers-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, transparent 95%, rgba(30, 144, 255, 0.1) 95%),
+    linear-gradient(0deg, transparent 95%, rgba(30, 144, 255, 0.1) 95%);
+  background-size: 20px 20px;
+  pointer-events: none;
+  animation: circuitFlow 20s linear infinite;
+}
+
+.call-for-papers-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(30, 144, 255, 0.05) 2px, rgba(30, 144, 255, 0.05) 4px);
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+  pointer-events: none;
+}
+
+.cfp-header {
+  text-align: center;
+  padding: 3rem 0;
+  background: linear-gradient(
+    135deg,
+    #1e90ff 0%,
+    #0a192f 50%,
+    #20b2aa 100%
+  );
+  background-size: 200% 200%;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  animation: gradientFlow 15s ease infinite;
+  border: 2px solid rgba(30, 144, 255, 0.3);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+  z-index: 10;
+}
+
+.cfp-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  animation: patternMove 20s linear infinite;
+}
+
+.cfp-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  opacity: 0.7;
+}
+
+.cfp-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 10;
+  color: white;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+.cfp-underline {
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #ffc451 0%, #ff006a 100%);
+  margin: 0 auto;
+  border-radius: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.cfp-content {
+  padding: 4rem 0;
+}
+
+.cfp-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.call-for-papers-section .sub-title {
+  display: block;
+  height: 20px;
+  margin-bottom: 2rem;
+}
+
+.call-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: justify;
+  text-justify: inter-word;
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(13, 25, 48, 0.8);
+  padding: 2rem;
+  border: 2px solid rgba(30, 144, 255, 0.3);
+  border-radius: 10px;
+  box-shadow: 
+    0 4px 15px rgba(30, 144, 255, 0.15),
+    inset 0 0 30px rgba(30, 144, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  hyphens: auto;
+  word-spacing: 0.1em;
+}
+
+.call-description::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 144, 255, 0.6),
+    transparent
+  );
+  
+}
+
+.call-description strong {
+  color: #66d9ef;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(102, 217, 239, 0.5);
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.tracks-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  align-items: stretch;
+}
+
+.track {
+  background: rgba(13, 25, 48, 0.9);
+  border: 2px solid rgba(30, 144, 255, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 8px 25px rgba(30, 144, 255, 0.15);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.track:hover {
+  transform: translateY(-5px);
+  border-color: rgba(30, 144, 255, 0.6);
+  box-shadow: 0 12px 30px rgba(30, 144, 255, 0.2);
+}
+
+.track h3 {
+  color: #66d9ef;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(30, 144, 255, 0.3);
+  text-shadow: 0 0 10px rgba(102, 217, 239, 0.3);
+}
+
+.topics-container {
+  background: rgba(13, 25, 48, 0.9);
+  border: 2px solid rgba(30, 144, 255, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 8px 25px rgba(30, 144, 255, 0.15);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.topics-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(30, 144, 255, 0.1) 0%,
+    transparent 70%
+  );
+  animation: scannerRotate 10s linear infinite;
+}
+
+.topics-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.topic-item {
+  background: rgba(13, 25, 48, 0.8);
+  border: 2px solid rgba(30, 144, 255, 0.3);
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.topic-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #ffc451, #ff006a);
+  transition: width 0.3s ease;
+}
+
+.topic-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(45deg, transparent 48%, rgba(30, 144, 255, 0.5) 50%, transparent 52%) center / 20px 20px,
+    linear-gradient(-45deg, transparent 48%, rgba(30, 144, 255, 0.5) 50%, transparent 52%) center / 20px 20px;
+  opacity: 0.1;
+  transition: all 0.3s ease;
+}
+
+.topic-item::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(30, 144, 255, 0.4) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.topic-item:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(30, 144, 255, 0.8);
+  box-shadow: 
+    0 0 20px rgba(30, 144, 255, 0.3),
+    inset 0 0 20px rgba(30, 144, 255, 0.2);
+  background: rgba(13, 25, 48, 0.95);
+}
+
+.topic-item:hover::before {
+  opacity: 0.2;
+  animation: hexagonalPulse 2s linear infinite;
+}
+
+.topic-item:hover::after {
+  opacity: 1;
+  animation: scannerRotate 4s linear infinite;
+}
+
+@keyframes hexagonalPulse {
+  0%, 100% {
+    background-size: 20px 20px;
+  }
+  50% {
+    background-size: 25px 25px;
+  }
+}
+
+@keyframes scannerRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes circuitFlow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+/* Header Animations */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes patternMove {
+  0% {
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  100% {
+    background-position: 40px 0, 40px 10px, 50px -10px, 30px 0px;
+  }
+}
+
+/* Animation for list items */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topic-item {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.topic-item:nth-child(n) {
+  animation-delay: calc(0.1s * (var(--item-index, 0)));
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .tracks-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 992px) {
+  .call-for-papers-section {
+    padding-top: 60px;
+    padding-bottom: 40px;
+    min-height: 90vh;
+  }
+  
+  .cfp-title {
+    font-size: 2.8rem;
+  }
+  
+  .cfp-header {
+    padding-top: 20px;
+  }
+  
+  .tracks-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .topics-list {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  .call-for-papers-section .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .tracks-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .call-for-papers-section {
+    padding-top: 40px;
+    padding-bottom: 30px;
+    min-height: 85vh;
+  }
+  
+  .cfp-title {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+  
+  .cfp-header {
+    padding: 2rem 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  }
+  
+  .cfp-container {
+    padding: 0 15px;
+  }
+  
+  .tracks-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .track {
+    padding: 1.5rem;
+  }
+  
+  .track h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .topics-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .call-description {
+    font-size: 1rem;
+    padding: 1.5rem;
+    line-height: 1.6;
+  }
+  
+  .topics-container {
+    padding: 1.5rem;
+  }
+  
+  .call-for-papers-section .section-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .call-for-papers-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    min-height: 80vh;
+    background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+  }
+  
+  .call-for-papers-section::before {
+    background-size: 15px 15px;
+    animation: circuitFlow 25s linear infinite;
+  }
+  
+  .call-for-papers-section::after {
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(30, 144, 255, 0.03) 1px, rgba(30, 144, 255, 0.03) 2px);
+  }
+  
+  .cfp-title {
+    font-size: 1.8rem;
+    line-height: 1.1;
+  }
+  
+  .cfp-header {
+    padding: 1.5rem 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  }
+  
+  .cfp-container {
+    padding: 0 10px;
+  }
+  
+  .call-description {
+    font-size: 0.95rem;
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .track {
+    padding: 1.2rem;
+  }
+  
+  .track h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .call-for-papers-section .section-title {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+  
+  .topic-item {
+    padding: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    clip-path: none;
+    border-radius: 8px;
+  }
+  
+  .topics-list {
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .call-for-papers-section {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    min-height: 75vh;
+    background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+  }
+  
+  .call-for-papers-section::before {
+    background-size: 12px 12px;
+    animation: circuitFlow 30s linear infinite;
+  }
+  
+  .call-for-papers-section::after {
+    opacity: 0.5;
+  }
+  
+  .cfp-title {
+    font-size: 1.6rem;
+  }
+  
+  .call-description {
+    font-size: 0.9rem;
+    padding: 1rem;
+  }
+  
+  .track {
+    padding: 1rem;
+  }
+  
+  .track h3 {
+    font-size: 1rem;
+  }
+  
+  .topic-item {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+  }
+}

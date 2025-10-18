@@ -1,0 +1,352 @@
+/* ICACTEA Committees Styling */
+.committees-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  padding-top: 80px;
+}
+
+.committees-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Main Title Styling */
+.committees-header {
+  text-align: center;
+  padding: 3rem 0;
+  background: linear-gradient(
+    135deg,
+    var(--primary-blue) 0%,
+    var(--deep-blue) 50%,
+    var(--teal-accent) 100%
+  );
+  background-size: 200% 200%;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  animation: gradientFlow 15s ease infinite;
+}
+
+.committees-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  animation: patternMove 20s linear infinite;
+}
+
+.committees-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  opacity: 0.7;
+}
+
+.committees-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.committees-underline {
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--hero-gold) 0%, var(--hero-pink) 100%);
+  margin: 0 auto;
+  border-radius: 2px;
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.committees-content {
+  padding: 4rem 0;
+}
+
+/* Committee Group Styling */
+.committee-group {
+  margin-bottom: 2.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(30, 64, 175, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.committee-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(30, 64, 175, 0.12);
+}
+
+/* Committee Title Styling */
+.committee-title {
+  background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+  margin: 0;
+  border-bottom: 3px solid #ffc451;
+}
+
+/* List Group Styling */
+.list-group {
+  margin: 0;
+  border: none;
+}
+
+/* Advisory Committee enhanced layout */
+.advisory-committee .advisory-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 1rem 1rem 1.25rem 1rem;
+}
+
+.advisory-committee .advisory-list .list-group-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.06);
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+}
+
+.advisory-committee .advisory-list .list-group-item:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.12);
+}
+
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 1.5rem;
+  background: white;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #374151;
+  transition: background-color 0.3s ease;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+.list-group-item:hover {
+  background: #f8fafc;
+}
+
+/* Designation Color Coding */
+.designation {
+  font-weight: 600 !important;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem !important;
+  margin-left: 0.5rem;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* President - Royal Purple */
+.designation.president {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: white;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+
+/* Secretary & Correspondent - Deep Blue */
+.designation.secretary {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: white;
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.3);
+}
+
+/* Director - Emerald Green */
+.designation.director {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: white;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* Principal - Gold */
+.designation.principal {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: white;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+
+/* Dean - Teal */
+.designation.dean {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  color: white;
+  box-shadow: 0 2px 8px rgba(8, 145, 178, 0.3);
+}
+
+/* Professor - Indigo */
+.designation.professor {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+/* HOD - Rose */
+.designation.hod {
+  background: linear-gradient(135deg, #e11d48, #f43f5e);
+  color: white;
+  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.3);
+}
+
+/* Administrator - Cyan */
+.designation.administrator {
+  background: linear-gradient(135deg, #0891b2, #22d3ee);
+  color: white;
+  box-shadow: 0 2px 8px rgba(8, 145, 178, 0.3);
+}
+
+/* Senior Assistant Professor - Orange */
+.designation.senior-assistant {
+  background: linear-gradient(135deg, #ea580c, #fb923c);
+  color: white;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+}
+
+/* Assistant Professor - Slate */
+.designation.assistant {
+  background: linear-gradient(135deg, #475569, #64748b);
+  color: white;
+  box-shadow: 0 2px 8px rgba(71, 85, 105, 0.3);
+}
+
+/* Associate Professor - Indigo Accent */
+.designation.associate {
+  background: linear-gradient(135deg, #4338ca, #6366f1);
+  color: white;
+  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.3);
+}
+
+/* Research Scientist - Emerald Accent */
+.designation.scientist {
+  background: linear-gradient(135deg, #059669, #34d399);
+  color: white;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* Lead Architect - Fuchsia Accent */
+.designation.architect {
+  background: linear-gradient(135deg, #a21caf, #e879f9);
+  color: white;
+  box-shadow: 0 2px 8px rgba(162, 28, 175, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .committees-section {
+    padding-top: 70px;
+  }
+  
+  .committees-title {
+    font-size: 2rem;
+  }
+  
+  .committee-title {
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+  }
+  
+  .list-group-item {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .designation {
+    display: block;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.75rem !important;
+    padding: 0.25rem 0.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .committee-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .committee-title {
+    font-size: 1rem;
+    padding: 0.7rem 0.8rem;
+  }
+  
+  .list-group-item {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  
+  .committees-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Header Animations */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes patternMove {
+  0% {
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  100% {
+    background-position: 40px 0, 40px 10px, 50px -10px, 30px 0px;
+  }
+}
+
+/* Animation for smooth entrance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.committee-group {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.committee-group:nth-child(2) { animation-delay: 0.1s; }
+.committee-group:nth-child(3) { animation-delay: 0.2s; }
+.committee-group:nth-child(4) { animation-delay: 0.3s; }
+.committee-group:nth-child(5) { animation-delay: 0.4s; }
+.committee-group:nth-child(6) { animation-delay: 0.5s; }
+.committee-group:nth-child(7) { animation-delay: 0.6s; }
+.committee-group:nth-child(8) { animation-delay: 0.7s; }
+.committee-group:nth-child(9) { animation-delay: 0.8s; }
